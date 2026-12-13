@@ -1,0 +1,29 @@
+@page "{id:int}"
+@inject ContentService Data
+@{
+    var id = int.Parse((string)RouteData.Values["id"]!);
+    var food = Data.Foods.FirstOrDefault(f => f.Id == id);
+    if (food is null) { Response.StatusCode = 404; }
+    ViewData["Title"] = food?.Name ?? "Không tìm thấy";
+}
+
+<div class="container detail-wrap">
+  @if (food is null)
+  {
+    <p class="empty">Không tìm thấy món ăn này.</p>
+  }
+  else
+  {
+    <a class="back" asp-page="Index">← Tất cả món ăn</a>
+    <div class="modal-box detail">
+      <img src="@food.Image" alt="@food.Name">
+      <div class="modal-info">
+        <span class="tag">@food.Category · @food.Kcal kcal</span>
+        <h2>@food.Name</h2>
+        <p>@food.Description</p>
+        <strong>Nguyên liệu</strong>
+        <ul>@foreach (var i in food.Ingredients) { <li>@i</li> }</ul>
+      </div>
+    </div>
+  }
+</div>

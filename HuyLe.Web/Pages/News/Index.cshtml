@@ -1,0 +1,64 @@
+@page
+@inject ContentService Data
+@functions {
+    [BindProperty(SupportsGet = true)] public string? Category { get; set; }
+}
+@{
+    ViewData["Title"] = "Tin tức";
+    var cats = Data.Articles.Select(a => a.Category).Distinct().ToList();
+    var list = Data.Articles
+        .Where(a => string.IsNullOrEmpty(Category) || a.Category == Category)
+        .OrderByDescending(a => a.Date).ToList();
+    var first = list.FirstOrDefault();
+    var rest = list.Skip(1).ToList();
+}
+
+<div class="container">
+  <div class="page-head">
+    <span class="eyebrow">Cập nhật</span>
+    <h1>Tin tức</h1>
+    <p>Kiến thức dinh dưỡng, công thức và mẹo nhỏ cho bữa ăn lành mạnh mỗi ngày.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters">
+      <a class="filter-btn @(string.IsNullOrEmpty(Category) ? "active" : "")" asp-page="Index">Tất cả</a>
+      @foreach (var c in cats)
+      {
+        <a class="filter-btn @(Category == c ? "active" : "")" asp-page="Index" asp-route-category="@c">@c</a>
+      }
+    </div>
+  </div>
+
+  @if (first is null)
+  {
+    <p class="empty">Chưa có tin nào trong mục này.</p>
+  }
+  else
+  {
+    <article class="news-featured">
+      <img src="@first.Image" alt="@first.Title">
+      <div class="body">
+        <div class="news-meta"><span class="tag">@first.Category</span><span>@first.Date.ToString("dd/MM/yyyy")</span><span>· @first.ReadMinutes phút đọc</span></div>
+        <h2>@first.Title</h2>
+        <p>@first.Summary</p>
+        <a class="btn" style="align-self:flex-start" asp-page="Details" asp-route-id="@first.Id">Đọc tiếp</a>
+      </div>
+    </article>
+
+    <div class="news-grid">
+      @foreach (var n in rest)
+      {
+        <article class="news-card">
+          <img src="@n.Image" alt="@n.Title" loading="lazy">
+          <div class="body">
+            <div class="news-meta"><span class="tag">@n.Category</span><span>@n.Date.ToString("dd/MM/yyyy")</span><span>· @n.ReadMinutes phút đọc</span></div>
+            <h3>@n.Title</h3>
+            <p>@n.Summary</p>
+            <a class="read-more" asp-page="Details" asp-route-id="@n.Id">Đọc tiếp →</a>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</div>

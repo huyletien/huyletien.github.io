@@ -1,0 +1,27 @@
+@page "{id:int}"
+@inject ContentService Data
+@{
+    var id = int.Parse((string)RouteData.Values["id"]!);
+    var n = Data.Articles.FirstOrDefault(a => a.Id == id);
+    if (n is null) { Response.StatusCode = 404; }
+    ViewData["Title"] = n?.Title ?? "Không tìm thấy";
+}
+
+<div class="container detail-wrap">
+  @if (n is null)
+  {
+    <p class="empty">Không tìm thấy bài viết này.</p>
+  }
+  else
+  {
+    <a class="back" asp-page="Index">← Tất cả tin tức</a>
+    <div class="modal-box detail">
+      <img src="@n.Image" alt="@n.Title">
+      <div class="modal-info">
+        <span class="tag">@n.Category · @n.Date.ToString("dd/MM/yyyy")</span>
+        <h2>@n.Title</h2>
+        <div class="article-body">@foreach (var p in n.Body) { <p>@p</p> }</div>
+      </div>
+    </div>
+  }
+</div>

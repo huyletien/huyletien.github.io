@@ -1,0 +1,39 @@
+@{
+    var path = Context.Request.Path.Value ?? "/";
+    string Active(string prefix) =>
+        (prefix == "/" ? path == "/" : path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@ViewData["Title"] — Huy Le</title>
+  <meta name="description" content="@(ViewData["Description"] ?? "Trang cá nhân của Huy Le: món ăn healthy, bowl meal và tin tức dinh dưỡng.")">
+  <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="/">Huy<span>Le</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="@Active("/")" href="/">Hồ sơ</a></li>
+        <li><a class="@Active("/Foods")" href="/Foods">Món ăn</a></li>
+        <li><a class="@Active("/News")" href="/News">Tin tức</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    @RenderBody()
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© @DateTime.Now.Year Huy Le. Built with ASP.NET Core.</div>
+  </footer>
+
+  <script src="~/js/site.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -199,3 +199,12 @@ a { color: inherit; text-decoration: none; }
   .search { width: 100%; }
   .modal-box img { min-height: 220px; max-height: 280px; }
 }
+
+/* ASP.NET version additions */
+a.filter-btn { display: inline-block; }
+.food-card { color: inherit; }
+.toolbar form { margin: 0; }
+.detail-wrap { padding: 40px 0 64px; }
+.back { display: inline-block; margin-bottom: 18px; color: var(--brand); font-weight: 700; }
+.modal-box.detail { max-height: none; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.modal-box.detail img { min-height: 380px; }
