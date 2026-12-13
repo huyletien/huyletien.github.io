@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: huyle
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    branch: csharp
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "8080"
