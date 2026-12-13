@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tin tức — Huy Le</title>
+  <meta name="description" content="Tin tức, công thức và mẹo dinh dưỡng cho lối sống ăn uống lành mạnh.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">Huy<span>Le</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Hồ sơ</a></li>
+        <li><a href="foods.html">Món ăn</a></li>
+        <li><a class="active" href="news.html">Tin tức</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="eyebrow">Cập nhật</span>
+      <h1>Tin tức</h1>
+      <p>Kiến thức dinh dưỡng, công thức và mẹo nhỏ cho bữa ăn lành mạnh mỗi ngày.</p>
+    </div>
+
+    <div class="toolbar"><div class="filters" id="newsFilters"></div></div>
+
+    <div id="featured"></div>
+    <div class="news-grid" id="newsGrid"></div>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Đóng">✕</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span class="tag" id="modalCat"></span>
+        <h2 id="modalName"></h2>
+        <div class="article-body" id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year">2026</span> Huy Le. Made with HTML, CSS &amp; JavaScript.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

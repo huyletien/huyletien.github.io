@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Món ăn — Huy Le</title>
+  <meta name="description" content="Bộ sưu tập các món ăn healthy, bowl meal tự nấu của Huy Le.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">Huy<span>Le</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Hồ sơ</a></li>
+        <li><a class="active" href="foods.html">Món ăn</a></li>
+        <li><a href="news.html">Tin tức</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="eyebrow">Bộ sưu tập</span>
+      <h1>Món ăn</h1>
+      <p>Những bữa ăn healthy mình tự nấu. Bấm vào từng món để xem nguyên liệu.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <input class="search" id="search" type="search" placeholder="Tìm món hoặc nguyên liệu…" aria-label="Tìm món ăn">
+    </div>
+
+    <div class="food-grid" id="foodGrid"></div>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Đóng">✕</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <span class="tag" id="modalCat"></span>
+        <h2 id="modalName"></h2>
+        <p id="modalDesc"></p>
+        <strong>Nguyên liệu</strong>
+        <ul id="modalIng"></ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year">2026</span> Huy Le. Made with HTML, CSS &amp; JavaScript.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
