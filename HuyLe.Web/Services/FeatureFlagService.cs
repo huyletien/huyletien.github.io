@@ -1,4 +1,5 @@
 using OptimizelySDK;
+using OptimizelySDK.Entity;
 
 namespace HuyLe.Web.Services;
 
@@ -11,7 +12,8 @@ public record FlagResult(
     string? VariationKey = null,
     string? RuleKey = null,
     IDictionary<string, object?>? Variables = null,
-    string[]? Reasons = null);
+    string[]? Reasons = null,
+    IDictionary<string, object>? Attributes = null);
 
 /// <summary>
 /// Bọc Optimizely Feature Experimentation client (quickstart Step 1).
@@ -42,23 +44,28 @@ public sealed class FeatureFlagService : IDisposable
         _client = client;
     }
 
-    public FlagResult Decide(string userId, string flagKey)
+    /// <param name="attributes">Thuộc tính người dùng (vd country, logged_in) để Optimizely so với Audience.</param>
+    public FlagResult Decide(string userId, string flagKey, IDictionary<string, object>? attributes = null)
     {
         if (_client is null)
             return new FlagResult("NotConfigured",
-                "Chưa có SDK key hoặc key không hợp lệ (Optimizely:SdkKey).", userId, flagKey);
+                "Chưa có SDK key hoặc key không hợp lệ (Optimizely:SdkKey).", userId, flagKey, Attributes: attributes);
 
-        var user = _client.CreateUserContext(userId);
+        var userAttributes = new UserAttributes();
+        foreach (var (key, value) in attributes ?? new Dictionary<string, object>())
+            userAttributes[key] = value;
+
+        var user = _client.CreateUserContext(userId, userAttributes);
         var decision = user.Decide(flagKey);
 
         // Rỗng VariationKey nghĩa là lỗi nghiêm trọng (vd: flag chưa tồn tại)
         if (string.IsNullOrEmpty(decision.VariationKey))
             return new FlagResult("Error", "Decide không trả về variation — xem Reasons.",
-                userId, flagKey, Reasons: decision.Reasons);
+                userId, flagKey, Reasons: decision.Reasons, Attributes: attributes);
 
         return new FlagResult("Decided", "OK", userId, flagKey,
             decision.Enabled, decision.VariationKey, decision.RuleKey,
-            decision.Variables.ToDictionary(), decision.Reasons);
+            decision.Variables.ToDictionary(), decision.Reasons, attributes);
     }
 
     public void Dispose() => _client?.Dispose();

@@ -7,13 +7,26 @@
     public void OnGet()
     {
         // User id ổn định theo cookie để mỗi khách luôn nhận cùng một quyết định
+        // /?uid=abc hoặc /?uid=new để thử user khác (chỉ dùng để demo)
         var userId = Request.Cookies["uid"];
-        if (string.IsNullOrEmpty(userId))
+        var requested = Request.Query["uid"].ToString();
+        if (!string.IsNullOrEmpty(requested))
         {
-            userId = Random.Shared.Next(1000, 9999).ToString();
+            userId = requested == "new" ? "" : requested;
+            if (userId.Length > 64) userId = userId[..64];
+        }
+        if (string.IsNullOrEmpty(userId) || !string.IsNullOrEmpty(requested))
+        {
+            if (string.IsNullOrEmpty(userId)) userId = Random.Shared.Next(1000, 9999).ToString();
             Response.Cookies.Append("uid", userId, new CookieOptions { HttpOnly = true, MaxAge = TimeSpan.FromDays(365) });
         }
-        Flag = Flags.Decide(userId, "product_sort");
+        // Attributes demo: /?country=VN&logged_in=true  (tên và kiểu phải khớp với attribute trong Optimizely)
+        var attributes = new Dictionary<string, object>();
+        var country = Request.Query["country"].ToString();
+        if (!string.IsNullOrWhiteSpace(country)) attributes["country"] = country;          // string
+        if (bool.TryParse(Request.Query["logged_in"], out var loggedIn)) attributes["logged_in"] = loggedIn; // bool
+
+        Flag = Flags.Decide(userId, "product_sort", attributes);
     }
 }
 @{
@@ -44,7 +57,8 @@
       <h3>🧪 Optimizely Feature Experimentation — Step 1</h3>
       @if (Flag is not null)
       {
-        <p>User ID: <strong>@Flag.UserId</strong> · Flag: <strong>@Flag.FlagKey</strong></p>
+        <p>User ID: <strong>@Flag.UserId</strong> · Flag: <strong>@Flag.FlagKey</strong> · <a class="back" style="margin:0" href="/?uid=new">Thử user ID khác ↻</a></p>
+        <p>Attributes: @(Flag.Attributes is { Count: > 0 } ? string.Join(", ", Flag.Attributes.Select(a => $"{a.Key}={a.Value}")) : "(không có — thử /?country=VN&logged_in=true)")</p>
         @switch (Flag.State)
         {
           case "NotConfigured":
