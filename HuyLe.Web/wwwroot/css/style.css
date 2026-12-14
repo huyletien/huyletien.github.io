@@ -208,3 +208,6 @@ a.filter-btn { display: inline-block; }
 .back { display: inline-block; margin-bottom: 18px; color: var(--brand); font-weight: 700; }
 .modal-box.detail { max-height: none; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .modal-box.detail img { min-height: 380px; }
+.flag-card { border-left: 6px solid var(--accent); }
+.flag-card ul { margin: 8px 0 0 20px; color: var(--muted); }
+.flag-card code { background: #f3eee3; padding: 1px 6px; border-radius: 6px; }

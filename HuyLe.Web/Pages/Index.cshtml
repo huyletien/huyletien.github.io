@@ -1,5 +1,21 @@
 @page
 @inject ContentService Data
+@inject FeatureFlagService Flags
+@functions {
+    public FlagResult? Flag { get; private set; }
+
+    public void OnGet()
+    {
+        // User id ổn định theo cookie để mỗi khách luôn nhận cùng một quyết định
+        var userId = Request.Cookies["uid"];
+        if (string.IsNullOrEmpty(userId))
+        {
+            userId = Random.Shared.Next(1000, 9999).ToString();
+            Response.Cookies.Append("uid", userId, new CookieOptions { HttpOnly = true, MaxAge = TimeSpan.FromDays(365) });
+        }
+        Flag = Flags.Decide(userId, "product_sort");
+    }
+}
 @{
     ViewData["Title"] = "Hồ sơ & Món ăn healthy";
 }
@@ -17,6 +33,33 @@
     </div>
     <div class="avatar-wrap">
       <img class="avatar" src="~/Images/aa.PNG" alt="Ảnh chân dung Huy Le">
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="info-card flag-card">
+      <h3>🧪 Optimizely Feature Experimentation — Step 1</h3>
+      @if (Flag is not null)
+      {
+        <p>User ID: <strong>@Flag.UserId</strong> · Flag: <strong>@Flag.FlagKey</strong></p>
+        @switch (Flag.State)
+        {
+          case "NotConfigured":
+            <p>⚠️ @Flag.Message</p>
+            break;
+          case "Error":
+            <p>❌ @Flag.Message (bình thường nếu bạn chưa tạo flag <code>@Flag.FlagKey</code>)</p>
+            <ul>@foreach (var r in Flag.Reasons ?? []) { <li>@r</li> }</ul>
+            break;
+          default:
+            <p>Enabled: <strong>@Flag.Enabled</strong> · Variation: <strong>@Flag.VariationKey</strong> · Rule: <strong>@(Flag.RuleKey ?? "—")</strong></p>
+            <ul>@foreach (var v in Flag.Variables ?? new Dictionary<string, object?>()) { <li>@v.Key = <strong>@v.Value</strong></li> }</ul>
+            break;
+        }
+      }
     </div>
   </div>
 </section>
