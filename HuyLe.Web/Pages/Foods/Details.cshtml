@@ -1,5 +1,16 @@
 @page "{id:int}"
 @inject ContentService Data
+@inject FeatureFlagService Flags
+@functions {
+    [BindProperty(SupportsGet = true)] public bool Ordered { get; set; }
+
+    // Mock purchase: gửi event "purchase" cho Optimizely (quickstart Part 3)
+    public IActionResult OnPost(int id)
+    {
+        Flags.TrackEvent(UserIdentity.GetOrCreate(HttpContext), "purchase", UserIdentity.GetAttributes(Request));
+        return RedirectToPage(new { id, ordered = true });
+    }
+}
 @{
     var id = int.Parse((string)RouteData.Values["id"]!);
     var food = Data.Foods.FirstOrDefault(f => f.Id == id);
@@ -23,6 +34,13 @@
         <p>@food.Description</p>
         <strong>Nguyên liệu</strong>
         <ul>@foreach (var i in food.Ingredients) { <li>@i</li> }</ul>
+        <form method="post" style="margin-top:20px">
+          <button class="btn" type="submit">Đặt món này</button>
+        </form>
+        @if (Ordered)
+        {
+          <p style="margin-top:12px">✅ Đã ghi nhận sự kiện <code>purchase</code> gửi tới Optimizely.</p>
+        }
       </div>
     </div>
   }

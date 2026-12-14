@@ -1,8 +1,16 @@
 @page
 @inject ContentService Data
+@inject FeatureFlagService Flags
 @functions {
     [BindProperty(SupportsGet = true)] public string? Category { get; set; }
     [BindProperty(SupportsGet = true)] public string? Q { get; set; }
+    public FlagResult? Flag { get; private set; }
+
+    public void OnGet()
+    {
+        // Quickstart Part 3: Decide cho user hiện tại, rồi sắp xếp theo biến sort_method
+        Flag = Flags.Decide(UserIdentity.GetOrCreate(HttpContext), "product_sort", UserIdentity.GetAttributes(Request));
+    }
 }
 @{
     ViewData["Title"] = "Món ăn";
@@ -12,6 +20,15 @@
         (string.IsNullOrWhiteSpace(Q) ||
             f.Name.Contains(Q, StringComparison.OrdinalIgnoreCase) ||
             f.Ingredients.Any(i => i.Contains(Q, StringComparison.OrdinalIgnoreCase)))).ToList();
+
+    string? sortMethod = null;
+    if (Flag?.Variables is not null && Flag.Variables.TryGetValue("sort_method", out var sm)) sortMethod = sm?.ToString();
+    foods = sortMethod switch
+    {
+        "popular_first" => foods.OrderByDescending(f => f.Popularity).ToList(),
+        "alphabetical"  => foods.OrderBy(f => f.Name, StringComparer.Create(new System.Globalization.CultureInfo("vi-VN"), true)).ToList(),
+        _               => foods
+    };
 }
 
 <div class="container">
@@ -20,6 +37,22 @@
     <h1>Món ăn</h1>
     <p>Những bữa ăn healthy mình tự nấu. Bấm vào từng món để xem nguyên liệu.</p>
   </div>
+
+  @if (Flag is not null)
+  {
+    <div class="info-card flag-card" style="margin-bottom:20px">
+      🧪 User <strong>@Flag.UserId</strong> ·
+      @if (Flag.State == "Decided")
+      {
+        <text>variation <strong>@Flag.VariationKey</strong> (rule <strong>@(Flag.RuleKey ?? "—")</strong>) · sort_method = <strong>@sortMethod</strong></text>
+      }
+      else
+      {
+        <text>@Flag.Message</text>
+      }
+      · <a class="back" style="margin:0" href="/Foods?uid=new">Thử user ID khác ↻</a>
+    </div>
+  }
 
   <div class="toolbar">
     <div class="filters">
@@ -41,7 +74,7 @@
       <a class="food-card" asp-page="Details" asp-route-id="@f.Id">
         <div class="thumb"><img src="@f.Image" alt="@f.Name" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="tag">@f.Category</span><span>@f.Kcal kcal</span></div>
+          <div class="meta"><span class="tag">@f.Category</span><span>@f.Kcal kcal</span><span>❤ @f.Popularity</span></div>
           <h3>@f.Name</h3>
           <p>@f.Description</p>
         </div>

@@ -7,4 +7,8 @@ public record Food(
     int Kcal,
     string Image,
     string Description,
-    string[] Ingredients);
+    string[] Ingredients)
+{
+    /// <summary>Độ phổ biến (dùng cho sort_method = popular_first).</summary>
+    public int Popularity { get; init; }
+}

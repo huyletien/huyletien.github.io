@@ -51,11 +51,7 @@ public sealed class FeatureFlagService : IDisposable
             return new FlagResult("NotConfigured",
                 "Chưa có SDK key hoặc key không hợp lệ (Optimizely:SdkKey).", userId, flagKey, Attributes: attributes);
 
-        var userAttributes = new UserAttributes();
-        foreach (var (key, value) in attributes ?? new Dictionary<string, object>())
-            userAttributes[key] = value;
-
-        var user = _client.CreateUserContext(userId, userAttributes);
+        var user = _client.CreateUserContext(userId, ToUserAttributes(attributes));
         var decision = user.Decide(flagKey);
 
         // Rỗng VariationKey nghĩa là lỗi nghiêm trọng (vd: flag chưa tồn tại)
@@ -66,6 +62,23 @@ public sealed class FeatureFlagService : IDisposable
         return new FlagResult("Decided", "OK", userId, flagKey,
             decision.Enabled, decision.VariationKey, decision.RuleKey,
             decision.Variables.ToDictionary(), decision.Reasons, attributes);
+    }
+
+    /// <summary>Gửi sự kiện (vd "purchase") để Optimizely tính metric cho A/B test.</summary>
+    public bool TrackEvent(string userId, string eventName, IDictionary<string, object>? attributes = null)
+    {
+        if (_client is null) return false;
+        var user = _client.CreateUserContext(userId, ToUserAttributes(attributes));
+        user.TrackEvent(eventName);
+        return true;
+    }
+
+    private static UserAttributes ToUserAttributes(IDictionary<string, object>? attributes)
+    {
+        var result = new UserAttributes();
+        foreach (var (key, value) in attributes ?? new Dictionary<string, object>())
+            result[key] = value;
+        return result;
     }
 
     public void Dispose() => _client?.Dispose();

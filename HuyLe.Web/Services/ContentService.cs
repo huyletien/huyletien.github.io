@@ -11,40 +11,52 @@ public class ContentService
     {
         new(1, "Bowl tôm trứng ốp la", "Hải sản", 420, Img + "125552615_783237679074198_1184664804834095282_n.jpg",
             "Tôm xào tỏi mùi tây, cà chua nướng, xoài và trứng ốp la trên nền xà lách xoăn.",
-            ["Tôm", "Trứng gà", "Cà chua bi", "Xoài", "Xà lách xoăn", "Mùi tây"]),
+            ["Tôm", "Trứng gà", "Cà chua bi", "Xoài", "Xà lách xoăn", "Mùi tây"])
+            { Popularity = 55 },
         new(2, "Cơm gạo lứt cá & trứng luộc", "Gạo lứt", 480, Img + "125405247_783237829074183_4804253286009905990_n.jpg",
             "Gạo lứt đỏ ăn cùng cá xé xào cay, trứng luộc, dưa leo và cà pháo tím.",
-            ["Gạo lứt đỏ", "Cá xé", "Trứng luộc", "Dưa leo", "Cà pháo"]),
+            ["Gạo lứt đỏ", "Cá xé", "Trứng luộc", "Dưa leo", "Cà pháo"])
+            { Popularity = 92 },
         new(3, "Ức gà sốt cam & ngô", "Ức gà", 390, Img + "125273819_783237762407523_4050810593785493891_n.jpg",
             "Ức gà áp chảo sốt cam, ăn kèm ngô ngọt, bắp non, cà rốt bào và xà lách.",
-            ["Ức gà", "Ngô ngọt", "Bắp non", "Cà rốt", "Cà chua bi", "Xà lách"]),
+            ["Ức gà", "Ngô ngọt", "Bắp non", "Cà rốt", "Cà chua bi", "Xà lách"])
+            { Popularity = 78 },
         new(4, "Salad ức gà xé", "Salad", 310, Img + "125359553_783237625740870_7125055859767668357_n.jpg",
             "Salad tươi giòn với ức gà xé, ngô, dưa leo, cà chua và rau mùi.",
-            ["Ức gà xé", "Xà lách", "Ngô", "Dưa leo", "Cà chua"]),
+            ["Ức gà xé", "Xà lách", "Ngô", "Dưa leo", "Cà chua"])
+            { Popularity = 40 },
         new(5, "Bowl ức gà rong biển", "Ức gà", 410, Img + "125212397_783237652407534_7933299859434088175_n.jpg",
             "Ức gà thái hạt lựu, trứng cuộn, súp lơ, bông cải và rong biển rắc trên cùng.",
-            ["Ức gà", "Trứng cuộn", "Súp lơ", "Bông cải xanh", "Rong biển", "Cà rốt"]),
+            ["Ức gà", "Trứng cuộn", "Súp lơ", "Bông cải xanh", "Rong biển", "Cà rốt"])
+            { Popularity = 85 },
         new(6, "Cơm ức gà rau củ xào", "Cơm", 520, Img + "food2.jpg",
             "Cơm trắng với ức gà xào ớt chuông, bông cải, súp lơ, bắp non và ngô.",
-            ["Cơm trắng", "Ức gà", "Ớt chuông", "Bông cải", "Súp lơ", "Bắp non"]),
+            ["Cơm trắng", "Ức gà", "Ớt chuông", "Bông cải", "Súp lơ", "Bắp non"])
+            { Popularity = 66 },
         new(7, "Ức gà, kiwi & cam", "Ức gà", 360, Img + "125309661_783237582407541_5968434559580551248_n.jpg",
             "Ức gà áp chảo rắc rong biển cùng bông cải, cà rốt, kiwi và cam hồng.",
-            ["Ức gà", "Rong biển", "Bông cải xanh", "Cà rốt", "Kiwi", "Cam"]),
+            ["Ức gà", "Rong biển", "Bông cải xanh", "Cà rốt", "Kiwi", "Cam"])
+            { Popularity = 30 },
         new(8, "Bowl khoai lang kimchi", "Kimchi", 440, Img + "Food.jpg",
             "Khoai lang luộc, ức gà, kimchi, rau luộc và kiwi — vừa no vừa dễ tiêu.",
-            ["Khoai lang", "Ức gà", "Kimchi", "Rau luộc", "Kiwi"]),
+            ["Khoai lang", "Ức gà", "Kimchi", "Rau luộc", "Kiwi"])
+            { Popularity = 97 },
         new(9, "Salad khoai lang & kimchi", "Kimchi", 380, Img + "125189449_783237715740861_4999217735216845974_n.jpg",
             "Khoai lang, ức gà kimchi, dưa leo, cà chua bi và cải tím thái sợi.",
-            ["Khoai lang", "Kimchi", "Dưa leo", "Cà chua bi", "Cải tím", "Rau mầm"]),
+            ["Khoai lang", "Kimchi", "Dưa leo", "Cà chua bi", "Cải tím", "Rau mầm"])
+            { Popularity = 71 },
         new(10, "Bowl rong biển cà chua", "Salad", 300, Img + "125225093_783237865740846_5166812908376459426_n.jpg",
             "Gà xé, cà chua, ngô, dưa leo, kimchi và rong biển rắc rau mùi.",
-            ["Gà xé", "Cà chua", "Ngô", "Dưa leo", "Kimchi", "Rong biển"]),
+            ["Gà xé", "Cà chua", "Ngô", "Dưa leo", "Kimchi", "Rong biển"])
+            { Popularity = 48 },
         new(11, "Bowl trứng cuộn kimchi", "Kimchi", 450, Img + "125308157_783237535740879_3361990687035556090_n.jpg",
             "Kimchi, gà xé, thịt bò, trứng ốp la, trứng cuộn rau củ và ớt chuông.",
-            ["Kimchi", "Gà xé", "Thịt bò", "Trứng", "Ớt chuông", "Bông cải"]),
+            ["Kimchi", "Gà xé", "Thịt bò", "Trứng", "Ớt chuông", "Bông cải"])
+            { Popularity = 88 },
         new(12, "Gà xào cà rốt cà chua", "Ức gà", 340, Img + "125209675_783237805740852_4815440118268093782_n.jpg",
             "Ức gà xào cà rốt, cà chua và rau mùi, dọn kèm rau rừng luộc.",
-            ["Ức gà", "Cà rốt", "Cà chua", "Rau mùi", "Rau luộc", "Chanh"]),
+            ["Ức gà", "Cà rốt", "Cà chua", "Rau mùi", "Rau luộc", "Chanh"])
+            { Popularity = 60 },
     };
 
     public IReadOnlyList<Article> Articles { get; } = new List<Article>
